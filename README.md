@@ -35,6 +35,21 @@ Local (Linux):
     pip install -r requirements.txt
     jupyter lab Group7_Spam_Detection.ipynb
 
+Local (Windows 11, PowerShell, inside the project folder):
+
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1
+    pip install torch --index-url https://download.pytorch.org/whl/cpu
+    pip install -r requirements.txt
+    jupyter lab Group7_Spam_Detection.ipynb
+
+If PowerShell blocks the activate script, run this once and try again:
+
+    Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+If `python` is not found, use `py` instead (for example `py -m venv .venv`).
+In Command Prompt (cmd) the activate command is `.venv\Scripts\activate.bat`.
+
 Then use Kernel > Restart Kernel and Run All Cells. A full run takes about 3 to 5 minutes on CPU.
 
 Colab: upload the notebook and use Runtime > Run all.
