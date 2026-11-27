@@ -23,7 +23,7 @@ TF-IDF drops to 0.918 while Sentence-BERT only drops to 0.969.
 
 ## How to run
 
-(Linux is used here as an example since the group leader developed the project on the Linux eco-system.)
+(Linux is used here as an example since the group leader developed the project on the Linux eco-system while other team members developed in Windows 11.)
 
 We ran it in local Jupyter. Google Colab also works.
 
