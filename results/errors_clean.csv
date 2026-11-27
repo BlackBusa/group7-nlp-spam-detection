@@ -1,0 +1,20 @@
+method,,true,P(spam),text
+Method 1: TF-IDF + LR,0,ham,0.624,i'm at work. please call
+Method 1: TF-IDF + LR,1,ham,0.735,ok... ur typical reply...
+Method 1: TF-IDF + LR,2,spam,0.197,"xmas & new years eve tickets are now on sale from the club, during the day from 10am till 8pm, and on thurs, fri & sat night this week. they're selling fast!"
+Method 1: TF-IDF + LR,3,spam,0.464,hi i'm sue. i am 20 years old and work as a lapdancer. i love sex. text me live - i'm i my bedroom now. text sue to 89555. by textoperator g2 1da 150ppmsg 18+
+Method 1: TF-IDF + LR,4,spam,0.071,can u get 2 phone now? i wanna chat 2 set up meet call me now on 09096102316 u can cum here 2moro luv jane xx calls£1/minmoremobsemspobox45po139wa
+Method 1: TF-IDF + LR,5,spam,0.004,sorry i missed your call let's talk when you have the time. i'm on 07090201529
+Method 1: TF-IDF + LR,6,spam,0.077,"lookatme!: thanks for your purchase of a video clip from lookatme!, you've been charged 35p. think you can do better? why not send a video in a mmsto 32323."
+Method 1: TF-IDF + LR,7,spam,0.025,asked 3mobile if 0870 chatlines inclu in free mins. india cust servs sed yes. l8er got mega bill. 3 dont giv a shit. bailiff due in days. i o £250 3 want £800
+Method 1: TF-IDF + LR,8,spam,0.473,your weekly cool-mob tones are ready to download !this weeks new tones include: 1) crazy frog-axel f>>> 2) akon-lonely>>> 3) black eyed-dont p >>>more info in n
+Method 1: TF-IDF + LR,9,spam,0.24,guess who am i?this is the first time i created a web page www.asjesus.com read all i wrote. i'm waiting for your opinions. i want to be your friend 1/1
+Method 1: TF-IDF + LR,10,spam,0.085,claire here am havin borin time & am now alone u wanna cum over 2nite? chat now 09099725823 hope 2 c u luv claire xx calls£1/minmoremobsemspobox45po139wa
+Method 2: SBERT + LR,0,ham,0.6169999837875366,i am seeking a lady in the street and a freak in the sheets. is that you?
+Method 2: SBERT + LR,1,spam,0.1860000044107437,themob>yo yo yo-here comes a new selection of hot downloads for our members to get for free! just click & open the next link sent to ur fone...
+Method 2: SBERT + LR,2,spam,0.09700000286102295,"freemsg hey u, i just got 1 of these video/pic fones, reply wild to this txt & ill send u my pics, hurry up im so bored at work xxx (18 150p/rcvd stop2stop)"
+Method 2: SBERT + LR,3,spam,0.07599999755620956,sorry i missed your call let's talk when you have the time. i'm on 07090201529
+Method 2: SBERT + LR,4,spam,0.07500000298023224,guess who am i?this is the first time i created a web page www.asjesus.com read all i wrote. i'm waiting for your opinions. i want to be your friend 1/1
+Method 2: SBERT + LR,5,spam,0.041999999433755875,3. you have received your mobile content. enjoy
+Method 2: SBERT + LR,6,spam,0.020999999716877937,adult 18 content your video will be with you shortly
+Method 2: SBERT + LR,7,spam,0.1589999943971634,block breaker now comes in deluxe format with new features and great graphics from t-mobile. buy for just £5 by replying get bbdeluxe and take the challenge

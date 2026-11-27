@@ -1,0 +1,7 @@
+author,text,true,M1 P(spam),M2 P(spam),M1 pred,M2 pred
+Hamza,Congratulations! Ur numb3r was selected 4 a fr33 iPhone. Reply YES to claim,spam,0.933,0.865,spam,spam
+Hamza,"Bro the parking near building 5 is full, I'll park by the mosque",ham,0.003,0.0,ham,ham
+Ahmed,URGENT: your bank acc0unt is l0cked. Verify at secure-login now to av0id fees,spam,0.399,0.634,ham,spam
+Ahmed,"Free coffee in the CCSIT lounge after the seminar, come grab one",ham,0.018,0.123,ham,ham
+Ali,You've WON a c4sh prize! Txt CLAIM now,spam,0.997,1.0,spam,spam
+Ali,Please bring your notebook to tomorrow's lab,ham,0.101,0.0,ham,ham
