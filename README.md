@@ -1,58 +1,77 @@
-# Group 7 – Spam Detection under Character-Substitution Obfuscation
+# Group 7 - Obfuscated SMS Spam Detection
 
-NLP 9MA02 course project (Option 1 – Spam Detection), Imam Abdulrahman Bin Faisal University.
+NLP course project (9MA02), Option 1: Spam Detection.
+Imam Abdulrahman Bin Faisal University, CCSIT.
 
-**Question:** How well do a traditional model (TF-IDF word n-grams + logistic regression) and a
-pretrained model (Sentence-BERT `all-MiniLM-L6-v2` embeddings + logistic regression) detect SMS spam
-that has been obfuscated with character substitution (`cash → c4sh`, `free → fr33`) and deliberate
-misspellings? How much does macro F1 drop from the clean to the obfuscated test set for each?
+Group members:
+- Ahmed AlJumaia (2230000236) - team leader
+- Hamza AlSihati (2230006810)
+- Ali AlMadan (2230003993)
 
-| Member | Student ID | Responsibility |
-|---|---|---|
-| Hamza AlSihati | 2230006810 | Data loading, cleaning, de-duplicated splits, obfuscated challenge set |
-| Ahmed AlJumaia | 2230000236 | Method 1: TF-IDF + LR, dev tuning, Try-it cell |
-| Ali AlMadan | 2230003993 | Method 2: Sentence-BERT + LR, results tables |
+## What this project does
 
-## Run it
+Spammers often write words like "cash" as "c4sh" or "free" as "fr33" to get past filters.
+We compare two spam detectors on normal messages and on messages where the spam was changed this way:
 
-**Google Colab (recommended):** open `Group7_Spam_Detection.ipynb` in Colab →
-*Runtime → Run all*. A CPU runtime is enough; the full run takes ~3–5 min.
-The notebook downloads the dataset from UCI and the model from Hugging Face by itself.
+1. TF-IDF word features + logistic regression
+2. Sentence-BERT embeddings (all-MiniLM-L6-v2) + logistic regression
 
-**Local Jupyter:**
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-jupyter lab Group7_Spam_Detection.ipynb     # then Run All
-```
+Our question: how much macro F1 does each method lose when the spam is obfuscated?
 
-**Offline / UCI down:** place the file `SMSSpamCollection` (from the UCI zip) at
-`data/SMSSpamCollection`; the notebook uses it instead of downloading.
+Short answer: on clean text both are close (0.966 and 0.976 macro F1). On obfuscated spam,
+TF-IDF drops to 0.918 while Sentence-BERT only drops to 0.969.
 
-## Repository layout
-```
-Group7_Spam_Detection.ipynb   main notebook (Setup, Data, Method 1, Method 2, Results, Try it, Sources)
-requirements.txt              package list (exact versions of the reported run: results/environment.json)
-data/                         SMSSpamCollection (downloaded) + splits/{train,dev,test,test_obfuscated}.csv
-results/                      metrics.json, tables (.csv) and figures (.png) produced by the run
-models/                       saved models used by the Try-it cell (created by the run)
-```
+## How to run
 
-## Reproducibility
-* Fixed seed 42 for the split, the obfuscation and the classifiers.
-* Exact duplicates (after cleaning) removed **before** splitting; an assert checks there is no
-  text overlap between train / dev / test.
-* Hyper-parameters chosen on dev only; the test set is used once per model.
-* Sentence embeddings are computed on CPU so numbers repeat exactly.
-* All reported numbers are written to `results/metrics.json`.
+(Linux is used here as an example since the group leader developed the project on the Linux eco-system.)
+
+We ran it in local Jupyter. Google Colab also works.
+
+Local (Linux):
+
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install torch --index-url https://download.pytorch.org/whl/cpu
+    pip install -r requirements.txt
+    jupyter lab Group7_Spam_Detection.ipynb
+
+Then use Kernel > Restart Kernel and Run All Cells. A full run takes about 3 to 5 minutes on CPU.
+
+Colab: upload the notebook and use Runtime > Run all.
+
+The notebook downloads the dataset from UCI and the model from Hugging Face the first time.
+The dataset is also included in `data/SMSSpamCollection`, so it still runs if the UCI site is down.
+
+Package versions we used are saved in `results/environment.json`
+(Python 3.12, scikit-learn 1.9.1, sentence-transformers 6.3.0, torch 2.15.0 CPU).
+
+## Files
+
+- `Group7_Spam_Detection.ipynb` - the notebook (Setup, Data, Method 1, Method 2, Results, Try it, Sources)
+- `requirements.txt` - packages needed
+- `data/` - the original dataset and our train/dev/test splits, plus the obfuscated test set
+- `results/` - all numbers and figures from our run (`metrics.json` has the main results)
+
+The trained models are saved to `models/` when the notebook runs. They are not in the repo
+because Run All creates them again.
 
 ## Try it
-Section 6 of the notebook: set `message = "..."` and run the cell. It prints Spam / Not spam with the
-confidence of both methods, uses the saved models (no retraining) and handles blank input.
+
+Section 6 of the notebook. Change the `message` text and run the cell. It shows Spam or Not spam
+and the confidence for both methods, using the saved models (no retraining). Empty input
+prints a short message asking you to type something.
+
+## Notes
+
+- The split uses seed 42, so results repeat exactly.
+- Duplicates were removed before splitting, so no message is in both train and test.
+- The dataset has real spam, including some adult messages. We left them as they are.
 
 ## Credits
-* Data: Almeida, Gómez Hidalgo, Yamakami, *SMS Spam Collection*, UCI ML Repository (CC BY 4.0).
-* Model: Reimers & Gurevych, Sentence-BERT (2019); weights `sentence-transformers/all-MiniLM-L6-v2`.
-* Libraries: scikit-learn, sentence-transformers, PyTorch, pandas, NumPy, matplotlib, joblib.
-* AI assistance: Claude (Anthropic) helped draft code and documents; the group reviewed, ran and
-  edited everything.
+
+- Dataset: T. A. Almeida, J. M. Gomez Hidalgo, A. Yamakami, SMS Spam Collection,
+  UCI Machine Learning Repository (CC BY 4.0).
+- Model: N. Reimers and I. Gurevych, Sentence-BERT (2019), weights `sentence-transformers/all-MiniLM-L6-v2`.
+- Libraries: scikit-learn, sentence-transformers, PyTorch, pandas, NumPy, matplotlib, joblib.
+- We used Claude (Anthropic) as an assistant for parts of the code and for explaining concepts.
+  We reviewed, edited, ran and tested all of the code ourselves.
